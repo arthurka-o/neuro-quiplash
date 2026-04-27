@@ -1,0 +1,18 @@
+[Unit]
+Description=Jackbox-Neuro fake chat bot (keeps the public demo lively)
+After=network-online.target jackbox-neuro.service
+Wants=network-online.target
+Requires=jackbox-neuro.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/jackbox-neuro
+ExecStart=/opt/jackbox-neuro/.venv/bin/python scripts/fake_chat_bot.py --target http://127.0.0.1:8080
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

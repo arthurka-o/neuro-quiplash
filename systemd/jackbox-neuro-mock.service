@@ -1,0 +1,17 @@
+[Unit]
+Description=Jackbox-Neuro headless mock Neuro Game SDK runtime
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/jackbox-neuro
+ExecStart=/opt/jackbox-neuro/.venv/bin/python scripts/mock_neuro_server.py --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

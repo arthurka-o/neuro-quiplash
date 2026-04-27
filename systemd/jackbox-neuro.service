@@ -1,0 +1,18 @@
+[Unit]
+Description=Jackbox-Neuro game server
+After=network-online.target jackbox-neuro-mock.service
+Wants=network-online.target jackbox-neuro-mock.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/jackbox-neuro
+EnvironmentFile=/opt/jackbox-neuro/.env
+ExecStart=/opt/jackbox-neuro/.venv/bin/python -m jackbox_neuro.main
+Restart=always
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

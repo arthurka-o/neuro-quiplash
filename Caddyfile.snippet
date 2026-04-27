@@ -1,0 +1,9 @@
+# Append to /etc/caddy/Caddyfile on root@88.99.168.111, then `systemctl reload caddy`.
+# Caddy auto-provisions a Let's Encrypt cert and proxies websocket frames natively.
+
+quiplash.reyvon.gay {
+	encode zstd gzip
+
+	# Game HTTP + WebSocket overlay (uvicorn binds 127.0.0.1:8080).
+	reverse_proxy 127.0.0.1:8080
+}
