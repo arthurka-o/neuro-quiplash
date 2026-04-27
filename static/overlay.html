@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1280, initial-scale=1" />
+    <title>Quiplash × Neuro</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+      crossorigin
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,500;1,9..144,800&family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/static/overlay.css" />
+  </head>
+  <body>
+    <div class="stage">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">Q</span>
+          <span class="brand-text">
+            <span class="brand-title">Quiplash</span>
+            <span class="brand-sub">× Neuro</span>
+          </span>
+        </div>
+
+        <div class="phase-pill" id="phase-pill" data-phase="idle">
+          <span class="phase-dot"></span>
+          <span class="phase-label">waiting</span>
+        </div>
+
+        <div class="timer">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle class="ring-bg" cx="32" cy="32" r="28" />
+            <circle class="ring-fg" id="ring-fg" cx="32" cy="32" r="28" />
+          </svg>
+          <div class="timer-num" id="timer-num">—</div>
+        </div>
+      </header>
+
+      <main class="main-stage" id="main-stage">
+        <div class="connect-state">
+          <p>Connecting…</p>
+        </div>
+      </main>
+
+      <footer class="bottombar">
+        <div class="ticker" id="ticker">🏆 Top Quipsters appear here after the first round</div>
+        <div class="notice" id="notice"></div>
+      </footer>
+    </div>
+
+    <script src="/static/overlay.js" defer></script>
+  </body>
+</html>
